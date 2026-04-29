@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package kvlsm.v1;
+
+service KVStore {
+  rpc Store(StoreRequest) returns (StoreResponse);
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc Read(ReadRequest) returns (ReadResponse);
+}
+
+message StoreRequest {
+  bytes key = 1;
+  bytes value = 2;
+}
+
+message StoreResponse {}
+
+message GetRequest {
+  bytes key = 1;
+}
+
+message GetResponse {
+  bytes value = 1;
+}
+
+message ReadRequest {
+  bytes start = 1;
+  bytes end = 2;
+  uint32 limit = 3;
+}
+
+message KeyValue {
+  bytes key = 1;
+  bytes value = 2;
+}
+
+message ReadResponse {
+  repeated KeyValue items = 1;
+}
